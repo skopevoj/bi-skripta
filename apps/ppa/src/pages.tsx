@@ -35,6 +35,12 @@ export function Home() {
       <header className="sk-doc-h">
         <p className="sk-eyebrow">BI-PPA · FIT ČVUT</p>
         <h1>Dril na zkoušku</h1>
+        <p className="pp-joke">
+          Haskell nemá vedlejší efekty. Hlavně proto, že ho nikdo nikdy nespustil.{' '}
+          <a href="https://xkcd.com/1312/" target="_blank" rel="noreferrer">
+            podle xkcd 1312
+          </a>
+        </p>
         <p className="sk-lede">Krátká teorie, hned úlohy, a pak dokola, dokud to nenapíšeš z hlavy. Na zkoušce potřebuješ 32 bodů z 64 a třetinu z každé části.</p>
         <div className="sk-actions">
           {next && (
