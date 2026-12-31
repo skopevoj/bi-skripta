@@ -32,28 +32,38 @@ export function Home() {
   const n = totals(d, all)
   return (
     <Page>
-      <header className="sk-doc-h">
-        <p className="sk-eyebrow">BI-PPA · FIT ČVUT</p>
-        <h1>Dril na zkoušku</h1>
-        <p className="pp-joke">
-          Haskell nemá vedlejší efekty. Hlavně proto, že ho nikdo nikdy nespustil.{' '}
-          <a href="https://xkcd.com/1312/" target="_blank" rel="noreferrer">
-            podle xkcd 1312
-          </a>
-        </p>
-        <p className="sk-lede">Krátká teorie, hned úlohy, a pak dokola, dokud to nenapíšeš z hlavy. Na zkoušce potřebuješ 32 bodů z 64 a třetinu z každé části.</p>
-        <div className="sk-actions">
-          {next && (
-            <Link className="sk-btn" href={`/lekce/${next.id}`}>
-              {started ? 'Pokračovat' : 'Začít'}: {next.title}
-            </Link>
-          )}
-          {started && (
-            <Link className="sk-btn ghost" href="/dril">
-              Drilovat
-            </Link>
-          )}
+      <header className="sk-doc-h pp-home-h">
+        <div>
+          <p className="sk-eyebrow">BI-PPA · FIT ČVUT</p>
+          <h1>Dril na zkoušku</h1>
+          <p className="sk-lede">Krátká teorie, hned úlohy, a pak dokola, dokud to nenapíšeš z hlavy. Na zkoušce potřebuješ 32 bodů z 64 a třetinu z každé části.</p>
+          <div className="sk-actions">
+            {next && (
+              <Link className="sk-btn" href={`/lekce/${next.id}`}>
+                {started ? 'Pokračovat' : 'Začít'}: {next.title}
+              </Link>
+            )}
+            {started && (
+              <Link className="sk-btn ghost" href="/dril">
+                Drilovat
+              </Link>
+            )}
+          </div>
         </div>
+        <figure className="pp-comic">
+          <img
+            src="https://imgs.xkcd.com/comics/haskell.png"
+            srcSet="https://imgs.xkcd.com/comics/haskell_2x.png 2x"
+            width={224}
+            height={320}
+            alt="Komiks xkcd: Kód v Haskellu prý zaručeně nemá vedlejší efekty. Protože ho nikdo nikdy nespustí?"
+          />
+          <figcaption>
+            <a href="https://xkcd.com/1312/" target="_blank" rel="noreferrer">
+              xkcd 1312
+            </a>
+          </figcaption>
+        </figure>
       </header>
       {started && (
         <div className="pp-overview">

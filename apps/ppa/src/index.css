@@ -9,8 +9,12 @@
 
 /* ---- course overview ---- */
 .sk-doc-h .sk-actions{ margin-top: var(--s-5); }
-.sk-doc .pp-joke{ margin: var(--s-3) 0 var(--s-4); font-size: 18px; line-height: 28px; font-weight: 600; text-wrap: pretty; }
-.sk-doc .pp-joke a{ font-size: 13px; font-weight: 400; color: var(--ink-3); white-space: nowrap; }
+.pp-home-h{ display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-6); }
+.pp-home-h > div{ flex: 1 1 360px; min-width: 0; }
+.sk-doc .pp-comic{ flex: none; margin: 0; }
+.sk-doc .pp-comic img{ display: block; width: 224px; height: auto; border-radius: var(--r-1); background: #fff; }
+.pp-comic figcaption{ margin-top: var(--s-1); font-size: 13px; line-height: 18px; }
+.sk-doc .pp-comic a{ color: var(--ink-3); }
 .sk-doc :is(.sk-actions, .pp-bar) .sk-btn{ height: auto; min-height: 36px; padding-block: 6px; text-align: left; white-space: normal; line-height: 22px; }
 .pp-meter{ display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: var(--bg-3); }
 .pp-meter i{ flex: 0 0 0; min-width: 4px; }
