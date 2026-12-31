@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>MicroHs</title>
+<!-- Fallback for browsers without JSPI: MicroHs in a hidden iframe. An endless loop may freeze the page for a while. -->
+<script>
+  const post = (m) => parent.postMessage({ src: 'hs', key: location.hash.slice(1), ...m }, location.origin)
+  // requestAnimationFrame never fires in a hidden iframe.
+  window.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 0)
+  addEventListener('message', (e) => {
+    if (e.origin === location.origin && e.source === parent && e.data && e.data.src === 'ppa') runHaskell(e.data)
+  })
+</script>
+<script src="hs/browser-haskell.iife.js"></script>
+<script src="hs-core.js"></script>

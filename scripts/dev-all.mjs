@@ -6,6 +6,7 @@ const apps = [
   { name: 'kab', port: 5173, args: ['run', 'dev', '-w', 'apps/kab', '--', '--port', '5173', '--strictPort'] },
   { name: 'kom', port: 3131, args: ['run', 'dev', '-w', 'apps/kom', '--', '-p', '3131'] },
   { name: 'oop', port: 3123, args: ['run', 'dev', '-w', 'apps/oop', '--', '-p', '3123'] },
+  { name: 'ppa', port: 5174, args: ['run', 'dev', '-w', 'apps/ppa'] },
 ]
 
 const children = apps.map(({ name, port, args }) => {

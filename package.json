@@ -12,9 +12,11 @@
     "dev:kab": "npm run dev -w apps/kab",
     "dev:kom": "npm run dev -w apps/kom -- -p 3131",
     "dev:oop": "npm run dev -w apps/oop -- -p 3123",
+    "dev:ppa": "npm run dev -w apps/ppa",
     "build:kab": "npm run build -w apps/kab",
     "build:kom": "npm run build -w apps/kom",
     "build:oop": "npm run build -w apps/oop",
+    "build:ppa": "npm run build -w apps/ppa",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "playground": "npm run dev -w packages/ui/playground"
   },

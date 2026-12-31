@@ -47,7 +47,18 @@ function ScalaLogo() {
   )
 }
 
+/** BI-PPA: λ, as in the logos of Haskell and Lisp-family languages. */
+function LambdaLogo() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="1" y="1" width="30" height="30" rx="7" fill="var(--logo-ppa, #5b3fb8)" />
+      <path d="M9 7.5h3.2c1.5 0 2.4.7 3 2.2L23 25h-4l-4.300-9.400L10.400 25H6.500l6.500-13.300-.6-1.300c-.2-.5-.5-.7-1-.7H9Z" fill="#fff" />
+    </svg>
+  )
+}
+
 const LOGOS: Record<string, () => ReactNode> = {
+  'bi-ppa': LambdaLogo,
   'bi-kom': OntoUmlLogo,
   'bi-kab': PadlockLogo,
   'bi-oop': ScalaLogo,

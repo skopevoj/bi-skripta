@@ -9,6 +9,7 @@ COPY packages/ui/playground/package.json packages/ui/playground/
 COPY apps/kab/package.json apps/kab/
 COPY apps/kom/package.json apps/kom/
 COPY apps/oop/package.json apps/oop/
+COPY apps/ppa/package.json apps/ppa/
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build:kab
