@@ -271,8 +271,9 @@ export function LessonPage({ id }: { id: string }) {
 const readFilter = (): Filter => {
   const q = new URLSearchParams(location.search)
   const f: Filter = { scope: q.get('vse') ? 'all' : 'open' }
-  const [oblast, lekce, stav] = [q.get('oblast'), q.get('lekce'), q.get('stav')]
-  if (oblast && AREAS.some((a) => a.id === oblast)) f.area = oblast as Area
+  const [lekce, stav] = [q.get('lekce'), q.get('stav')]
+  const oblasti = q.get('oblast')?.split(',') ?? []
+  f.areas = AREAS.map((a) => a.id).filter((a) => oblasti.includes(a))
   if (lekce && LESSONS.some((l) => l.id === lekce)) f.lesson = lekce
   if (stav && stav in STATUS_LABEL) f.status = stav as Status
   if (q.get('hvezda')) f.star = true
@@ -281,7 +282,7 @@ const readFilter = (): Filter => {
 }
 const filterQuery = (f: Filter) => {
   const q = new URLSearchParams()
-  if (f.area) q.set('oblast', f.area)
+  if (f.areas?.length) q.set('oblast', f.areas.join(','))
   if (f.lesson) q.set('lekce', f.lesson)
   if (f.status) q.set('stav', f.status)
   if (f.star) q.set('hvezda', '1')
@@ -294,7 +295,7 @@ function useFilter(path: string, scope: Filter['scope']) {
   const [f, setF] = useState<Filter>(() => ({ ...readFilter(), ...(scope === 'all' ? { scope } : {}) }))
   const set = (p: Partial<Filter>) => {
     const next = { ...f, ...p }
-    if ('area' in p) next.lesson = undefined
+    if ('areas' in p) next.lesson = undefined
     setF(next)
     navigate(path + filterQuery(next), { replace: true, scroll: false })
   }
@@ -302,24 +303,25 @@ function useFilter(path: string, scope: Filter['scope']) {
 }
 
 function Filters({ f, set, children }: { f: Filter; set: (p: Partial<Filter>) => void; children?: React.ReactNode }) {
+  const on = (a: Area) => !!f.areas?.includes(a)
+  const toggle = (a: Area) => set({ areas: AREAS.map((x) => x.id).filter((x) => (x === a ? !on(x) : on(x))) })
   return (
     <div className="sk-filters">
-      <label className="sk-sel">
+      <div className="sk-sel" role="group" aria-label="Téma, jde jich vybrat víc">
         Téma
-        <select value={f.area ?? ''} onChange={(e) => set({ area: (e.target.value || undefined) as Area | undefined })}>
-          <option value="">Všechna</option>
+        <div className="sk-seg">
           {AREAS.map((a) => (
-            <option key={a.id} value={a.id}>
+            <button key={a.id} type="button" aria-pressed={on(a.id)} onClick={() => toggle(a.id)}>
               {a.label}
-            </option>
+            </button>
           ))}
-        </select>
-      </label>
+        </div>
+      </div>
       <label className="sk-sel">
         Lekce
         <select value={f.lesson ?? ''} onChange={(e) => set({ lesson: e.target.value || undefined })}>
           <option value="">Všechny</option>
-          {AREAS.filter((a) => !f.area || a.id === f.area).map((a) => (
+          {AREAS.filter((a) => !f.areas?.length || on(a.id)).map((a) => (
             <optgroup key={a.id} label={a.label}>
               {LESSONS.filter((l) => l.area === a.id).map((l) => (
                 <option key={l.id} value={l.id}>
@@ -363,7 +365,7 @@ export function Drill() {
   const [done, setDone] = useState(false)
   const change = (p: Partial<Filter>) => {
     set(p)
-    const next = { ...f, ...p, ...('area' in p ? { lesson: undefined } : {}) }
+    const next = { ...f, ...p, ...('areas' in p ? { lesson: undefined } : {}) }
     setCur(pick(getData(), filterTasks(getData(), next), recent)?.id ?? null)
     setN((x) => x + 1)
   }
