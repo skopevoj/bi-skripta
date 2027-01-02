@@ -276,6 +276,7 @@ const readFilter = (): Filter => {
   if (lekce && LESSONS.some((l) => l.id === lekce)) f.lesson = lekce
   if (stav && stav in STATUS_LABEL) f.status = stav as Status
   if (q.get('hvezda')) f.star = true
+  if (q.get('klicove')) f.core = true
   return f
 }
 const filterQuery = (f: Filter) => {
@@ -284,6 +285,7 @@ const filterQuery = (f: Filter) => {
   if (f.lesson) q.set('lekce', f.lesson)
   if (f.status) q.set('stav', f.status)
   if (f.star) q.set('hvezda', '1')
+  if (f.core) q.set('klicove', '1')
   if (f.scope === 'all') q.set('vse', '1')
   const s = q.toString()
   return s ? `?${s}` : ''
@@ -392,6 +394,9 @@ export function Drill() {
     <Page>
       <DocHeader title="Dril" meta={[{ icon: 'target', label: `Teď ${count.all}, z toho ${count.ok} správně` }]} />
       <Filters f={f} set={change}>
+        <label className="pp-check">
+          <input type="checkbox" checked={!!f.core} onChange={(e) => change({ core: e.target.checked || undefined })} /> Jen klíčové
+        </label>
         <label className="pp-check">
           <input type="checkbox" checked={f.scope === 'all'} onChange={(e) => change({ scope: e.target.checked ? 'all' : 'open' })} /> I zamčené lekce
         </label>

@@ -56,7 +56,7 @@ export const mockDone = (d: Data, m: string) => d.mocks.some((r) => r.mock === m
 /** Mock tasks stay out of the bank and the drill until their mock is finished. */
 export const visibleTasks = (d: Data): Task[] => TASKS.filter((t) => !t.mock || mockDone(d, t.mock))
 
-export type Filter = { area?: Area; lesson?: string; status?: Status; star?: boolean; kind?: string; scope?: 'open' | 'all' }
+export type Filter = { area?: Area; lesson?: string; status?: Status; star?: boolean; core?: boolean; kind?: string; scope?: 'open' | 'all' }
 export function filterTasks(d: Data, f: Filter): Task[] {
   return visibleTasks(d).filter(
     (t) =>
@@ -64,6 +64,7 @@ export function filterTasks(d: Data, f: Filter): Task[] {
       (!f.lesson || t.lesson === f.lesson) &&
       (!f.status || status(d, t.id) === f.status) &&
       (!f.star || taskState(d, t.id).star) &&
+      (!f.core || !!t.core) &&
       (!f.kind || t.kind === f.kind) &&
       (f.scope !== 'open' || !!t.mock || isOpen(d, t.lesson)),
   )
