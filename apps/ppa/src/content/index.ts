@@ -14,7 +14,7 @@ export const LESSONS: Lesson[] = [haskell, prolog, lambda, teorie].flatMap((p) =
 export const TASKS: Task[] = [haskell, prolog, lambda, teorie].flatMap((p) => p.tasks)
 
 const byId = new Map(TASKS.map((t) => [t.id, t]))
-const lessonById = new Map(LESSONS.map((l) => [l.id, l]))
+export const lessonById = new Map(LESSONS.map((l) => [l.id, l]))
 export const taskById = (id: string) => byId.get(id)
 export const lessonOf = (t: Task) => lessonById.get(t.lesson)!
 export const areaOf = (t: Task): Area => lessonOf(t).area

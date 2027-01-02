@@ -7,6 +7,7 @@ import { exportData, getData, importData, skipLesson, taskState, useData } from 
 import { navigate } from './router'
 import { StatusDot, TaskCard } from './components/TaskCard'
 import { Mod } from './components/tasks'
+import { LessonMenu } from './components/LessonMenu'
 
 export function useTitle(title: string) {
   useEffect(() => {
@@ -271,10 +272,10 @@ export function LessonPage({ id }: { id: string }) {
 const readFilter = (): Filter => {
   const q = new URLSearchParams(location.search)
   const f: Filter = { scope: q.get('vse') ? 'all' : 'open' }
-  const [lekce, stav] = [q.get('lekce'), q.get('stav')]
-  const oblasti = q.get('oblast')?.split(',') ?? []
-  f.areas = AREAS.map((a) => a.id).filter((a) => oblasti.includes(a))
-  if (lekce && LESSONS.some((l) => l.id === lekce)) f.lesson = lekce
+  const stav = q.get('stav')
+  const list = (key: string) => q.get(key)?.split(',') ?? []
+  f.areas = AREAS.map((a) => a.id).filter((a) => list('oblast').includes(a))
+  f.lessons = LESSONS.map((l) => l.id).filter((l) => list('lekce').includes(l))
   if (stav && stav in STATUS_LABEL) f.status = stav as Status
   if (q.get('hvezda')) f.star = true
   if (q.get('klicove')) f.core = true
@@ -283,7 +284,7 @@ const readFilter = (): Filter => {
 const filterQuery = (f: Filter) => {
   const q = new URLSearchParams()
   if (f.areas?.length) q.set('oblast', f.areas.join(','))
-  if (f.lesson) q.set('lekce', f.lesson)
+  if (f.lessons?.length) q.set('lekce', f.lessons.join(','))
   if (f.status) q.set('stav', f.status)
   if (f.star) q.set('hvezda', '1')
   if (f.core) q.set('klicove', '1')
@@ -295,7 +296,7 @@ function useFilter(path: string, scope: Filter['scope']) {
   const [f, setF] = useState<Filter>(() => ({ ...readFilter(), ...(scope === 'all' ? { scope } : {}) }))
   const set = (p: Partial<Filter>) => {
     const next = { ...f, ...p }
-    if ('areas' in p) next.lesson = undefined
+    if ('areas' in p) next.lessons = undefined
     setF(next)
     navigate(path + filterQuery(next), { replace: true, scroll: false })
   }
@@ -317,21 +318,7 @@ function Filters({ f, set, children }: { f: Filter; set: (p: Partial<Filter>) =>
           ))}
         </div>
       </div>
-      <label className="sk-sel">
-        Lekce
-        <select value={f.lesson ?? ''} onChange={(e) => set({ lesson: e.target.value || undefined })}>
-          <option value="">Všechny</option>
-          {AREAS.filter((a) => !f.areas?.length || on(a.id)).map((a) => (
-            <optgroup key={a.id} label={a.label}>
-              {LESSONS.filter((l) => l.area === a.id).map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.title}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-      </label>
+      <LessonMenu value={f.lessons ?? []} areas={f.areas ?? []} onChange={(lessons) => set({ lessons })} />
       <label className="sk-sel">
         Stav
         <select value={f.status ?? ''} onChange={(e) => set({ status: (e.target.value || undefined) as Status | undefined })}>
@@ -365,8 +352,11 @@ export function Drill() {
   const [done, setDone] = useState(false)
   const change = (p: Partial<Filter>) => {
     set(p)
-    const next = { ...f, ...p, ...('areas' in p ? { lesson: undefined } : {}) }
-    setCur(pick(getData(), filterTasks(getData(), next), recent)?.id ?? null)
+    const next = { ...f, ...p, ...('areas' in p ? { lessons: undefined } : {}) }
+    const ts = filterTasks(getData(), next)
+    // The open task stays if it still fits, so that adding a topic does not throw away the code.
+    if (ts.some((t) => t.id === cur)) return
+    setCur(pick(getData(), ts, recent)?.id ?? null)
     setN((x) => x + 1)
   }
   const advance = () => {

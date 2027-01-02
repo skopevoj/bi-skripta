@@ -6,6 +6,17 @@
 .pp-kbd{ font: 500 12px/18px var(--mono); color: var(--ink-3); }
 .pp-check{ display: inline-flex; align-items: center; gap: var(--s-2); font-size: 14px; line-height: 20px; color: var(--ink-2); cursor: pointer; align-self: end; min-height: 32px; }
 .pp-check input{ width: 16px; height: 16px; margin: 0; accent-color: var(--acc); }
+.pp-menu{ position: relative; }
+.pp-menu-b{ width: 260px; height: 32px; padding: 0 28px 0 var(--s-3); border: 1px solid var(--line); border-radius: var(--r-2); text-align: left; font-size: 14px; font-weight: 400; color: var(--ink);
+  background: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%) calc(100% - 15px) 13px / 5px 5px no-repeat, linear-gradient(135deg, var(--ink-3) 50%, transparent 50%) calc(100% - 10px) 13px / 5px 5px no-repeat, var(--bg);
+  transition: border-color .15s; }
+.pp-menu-b:hover, .pp-menu-b[aria-expanded="true"]{ border-color: var(--ink-3); }
+.pp-menu-b span{ display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-menu .pp-menu-p{ left: 0; right: auto; top: calc(100% + var(--s-1)); width: 100%; max-height: 60vh; overflow-y: auto; padding: var(--s-2); }
+.pp-menu-p label{ display: flex; align-items: flex-start; gap: var(--s-2); padding: 6px var(--s-2); border-radius: var(--r-1); font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink); cursor: pointer; }
+.pp-menu-p label:hover{ background: var(--bg-2); }
+.pp-menu-p input{ flex: none; width: 16px; height: 16px; margin: 2px 0; accent-color: var(--acc); }
+.pp-menu-p p{ margin: var(--s-2) 0 2px; padding: 0 var(--s-2); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); }
 
 /* ---- course overview ---- */
 .sk-doc-h .sk-actions{ margin-top: var(--s-5); }

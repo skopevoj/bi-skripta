@@ -44,7 +44,8 @@ export function TaskCard({ task, mode, onDone, footer, autoFocus }: { task: Task
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    if (autoFocus) ref.current?.querySelector<HTMLElement>('.cm-content, .pp-lam input, textarea')?.focus({ preventScroll: true })
+    // Ticking lessons in the filter swaps the task; the focus has to stay in that menu.
+    if (autoFocus && !document.activeElement?.closest('.pp-menu-p')) ref.current?.querySelector<HTMLElement>('.cm-content, .pp-lam input, textarea')?.focus({ preventScroll: true })
   }, [autoFocus, round])
 
   const attempt = useCallback(
